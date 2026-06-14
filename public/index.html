@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en" class="bg-black">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/favicon.png" />
+        <title>.muro | Software Engineer Portfolio - Mukhamad Roni</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+                }
+            }
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            body {
+                font-family: "Plus Jakarta Sans", sans-serif;
+                background-color: #000000;
+                color: #ffffff;
+                overflow-x: hidden;
+            }
+            .text-accent {
+                color: #00ffa3;
+            }
+            .bg-accent {
+                background-color: #00ffa3;
+            }
+            .border-accent {
+                border-color: #00ffa3;
+            }
+
+            .hero-glow {
+                background: radial-gradient(
+                    circle,
+                    rgba(0, 255, 163, 0.12) 0%,
+                    rgba(0, 0, 0, 0) 70%
+                );
+                width: 800px;
+                height: 800px;
+                position: absolute;
+                top: 40%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            .glass-card {
+                background: rgba(8, 8, 8, 0.5);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(12px);
+                transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            }
+            .glass-card:hover {
+                border-color: rgba(0, 255, 163, 0.3);
+                transform: translateY(-5px);
+                background: rgba(12, 12, 12, 0.8);
+            }
+
+            .nav-blur {
+                backdrop-filter: blur(20px);
+                background: rgba(0, 0, 0, 0.7);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .skill-tag {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                padding: 6px 14px;
+                border-radius: 99px;
+                font-size: 0.75rem;
+                transition: all 0.3s ease;
+            }
+            .skill-tag:hover {
+                border-color: #00ffa3;
+                color: #00ffa3;
+                background: rgba(0, 255, 163, 0.05);
+            }
+
+            .timeline-line {
+                position: absolute;
+                left: 20px;
+                top: 0;
+                bottom: 0;
+                width: 1px;
+                background: linear-gradient(
+                    to bottom,
+                    transparent,
+                    rgba(0, 255, 163, 0.3),
+                    transparent
+                );
+            }
+
+            @keyframes float {
+                0% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-15px);
+                }
+                100% {
+                    transform: translateY(0px);
+                }
+            }
+            .floating {
+                animation: float 6s ease-in-out infinite;
+            }
+
+            #three-canvas {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                pointer-events: none;
+            }
+
+            @media (max-width: 768px) {
+                #three-canvas {
+                    opacity: 0.3;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+        <nav
+            class="fixed top-0 left-0 w-full z-[100] nav-blur px-8 py-5 flex items-center justify-between"
+        >
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-9 h-9 bg-accent rounded-xl flex items-center justify-center rotate-12"
+                >
+                    <span class="text-black font-black text-xl -rotate-12"
+                        >M</span
+                    >
+                </div>
+                <span class="text-xl font-bold tracking-tight">.muro</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-10">
+                <a
+                    href="#about"
+                    class="text-sm text-gray-400 hover:text-white transition-colors"
+                    >About</a
+                >
+                <a
+                    href="#experience"
+                    class="text-sm text-gray-400 hover:text-white transition-colors"
+                    >Experience</a
+                >
+                <a
+                    href="#projects"
+                    class="text-sm text-gray-400 hover:text-white transition-colors"
+                    >Projects</a
+                >
+                <a
+                    href="#education"
+                    class="text-sm text-gray-400 hover:text-white transition-colors"
+                    >Education</a
+                >
+                <a
+                    href="#contact"
+                    class="text-sm text-gray-400 hover:text-white transition-colors"
+                    >Contact</a
+                >
+            </div>
+
+            <a
+                href="mailto:mukhamadroni27@gmail.com"
+                class="bg-accent text-black px-6 py-2.5 rounded-full text-sm font-bold hover:scale-105 transition-transform active:scale-95"
+            >
+                Hire Me
+            </a>
+        </nav>
+
+        <!-- Hero Section -->
+        <section
+            class="relative min-h-screen flex items-center overflow-hidden pt-20"
+        >
+            <div class="hero-glow"></div>
+            <canvas id="three-canvas"></canvas>
+
+            <div class="relative z-10 w-full max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Left: Text Content -->
+                <div class="flex flex-col items-start text-left">
+                    <div class="mb-8 opacity-0" id="hero-badge">
+                        <span
+                            class="px-4 py-2 rounded-full border border-accent/20 bg-accent/5 text-accent text-xs font-medium tracking-widest uppercase"
+                        >
+                            Software Engineer · 3+ Years Experience
+                        </span>
+                    </div>
+
+                    <h1
+                        class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.1] mb-8 opacity-0"
+                        id="hero-title"
+                    >
+                        Building Digital <br />
+                        <span class="text-accent">Solutions</span> That Matter.
+                    </h1>
+
+                    <p
+                        class="text-gray-400 text-lg md:text-xl max-w-xl mb-12 leading-relaxed opacity-0"
+                        id="hero-subtitle"
+                    >
+                        Software Engineer specializing in PHP (Laravel & CI3),
+                        Flutter mobile development, Oracle & MySQL database architecture,
+                        RPA automation, and Linux infrastructure.
+                    </p>
+
+                    <div
+                        class="flex flex-col sm:flex-row gap-5 opacity-0"
+                        id="hero-btns"
+                    >
+                        <a
+                            href="#projects"
+                            class="px-10 py-4 bg-white text-black rounded-full font-bold hover:bg-accent transition-colors"
+                            >View My Work</a
+                        >
+                        <a
+                            href="#contact"
+                            class="px-10 py-4 border border-white/10 rounded-full font-bold hover:bg-white/5 transition-colors"
+                            >Get In Touch</a
+                        >
+                    </div>
+                </div>
+
+                <!-- Right: 3D Model space (rendered by Three.js canvas) -->
+                <div class="hidden md:block" aria-hidden="true"></div>
+            </div>
+
+            <!-- Floating Elements -->
+            <div
+                class="absolute top-1/4 left-10 w-24 h-24 bg-accent/10 rounded-full blur-2xl floating"
+            ></div>
+            <div
+                class="absolute bottom-1/4 right-10 w-32 h-32 bg-accent/5 rounded-full blur-3xl floating"
+                style="animation-delay: -3s"
+            ></div>
+        </section>
+
+        <!-- Skills / About -->
+        <section id="about" class="py-32 px-8 max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div class="reveal">
+                    <h2 class="text-4xl font-bold mb-8 italic">About .muro</h2>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        Experienced Software Engineer (3+ Years) specializing in
+                        PHP (Laravel & CI3) and mobile development (Flutter).
+                        Proven track record managing large-scale database architecture
+                        with Oracle and MySQL. Additional expertise in RPA and
+                        Linux-based network infrastructure optimization.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div>
+                            <div class="text-accent text-3xl font-bold mb-1">
+                                3+
+                            </div>
+                            <div
+                                class="text-xs text-gray-500 uppercase tracking-widest"
+                            >
+                                Years Experience
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-accent text-3xl font-bold mb-1">
+                                5+
+                            </div>
+                            <div
+                                class="text-xs text-gray-500 uppercase tracking-widest"
+                            >
+                                Departments Served
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-accent text-3xl font-bold mb-1">
+                                3.60
+                            </div>
+                            <div
+                                class="text-xs text-gray-500 uppercase tracking-widest"
+                            >
+                                GPA / 4.00
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 content-start reveal">
+                    <h3
+                        class="w-full text-xs font-bold text-gray-500 uppercase tracking-[0.3em] mb-4"
+                    >
+                        Core Expertise
+                    </h3>
+                    <span class="skill-tag">PHP (Laravel)</span>
+                    <span class="skill-tag">CodeIgniter 3</span>
+                    <span class="skill-tag">Flutter</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Oracle DB</span>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">UiPath (RPA)</span>
+                    <span class="skill-tag">Linux</span>
+                    <span class="skill-tag">C / C++</span>
+                    <span class="skill-tag">TensorFlow</span>
+                    <span class="skill-tag">Scikit-Learn</span>
+                    <span class="skill-tag">Flask</span>
+                    <span class="skill-tag">OpenCV</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Go (Golang)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Timeline -->
+        <section id="experience" class="py-32 px-8 bg-[#030303] relative">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold mb-20 text-center reveal">
+                    Professional Journey
+                </h2>
+
+                <div class="relative pl-12 space-y-16">
+                    <div class="timeline-line"></div>
+
+                    <div class="relative reveal">
+                        <div
+                            class="absolute -left-[57px] w-4 h-4 rounded-full bg-accent shadow-[0_0_10px_rgba(0,255,163,0.8)]"
+                        ></div>
+                        <span class="text-accent text-sm font-bold mb-2 block"
+                            >JAN 2023 — PRESENT</span
+                        >
+                        <h3 class="text-2xl font-bold">Software Engineer</h3>
+                        <p class="text-gray-500 mb-4">UBS Gold — Surabaya</p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Top Performer Award (S1 2025) with 93/100 rating. Silver Medalist in Quality Control — optimized HPP calculation from 3 days to under 10 minutes. Implemented EDMS with multi-layer encryption for data protection compliance. Main Developer for 5 strategic departments (HC, QMS, R&D, Bahan, HPP Accounting).
+                        </p>
+                    </div>
+
+                    <div class="relative reveal">
+                        <div
+                            class="absolute -left-[57px] w-4 h-4 rounded-full bg-gray-800 border border-accent/30"
+                        ></div>
+                        <span class="text-gray-500 text-sm font-bold mb-2 block"
+                            >AUG 2022 — SEP 2022</span
+                        >
+                        <h3 class="text-2xl font-bold">Data Scientist Virtual Intern</h3>
+                        <p class="text-gray-500 mb-4">ID/X Partners — Indonesia</p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Implemented full data science workflow with Python and Power BI. Processed 470K+ data records through preparation, EDA, feature engineering, and modeling. Built a Random Forest credit risk classification model achieving 98% accuracy.
+                        </p>
+                    </div>
+
+                    <div class="relative reveal">
+                        <div
+                            class="absolute -left-[57px] w-4 h-4 rounded-full bg-gray-800 border border-accent/30"
+                        ></div>
+                        <span class="text-gray-500 text-sm font-bold mb-2 block"
+                            >OCT 2021 — MAR 2022</span
+                        >
+                        <h3 class="text-2xl font-bold">Procurement Admin Support Intern</h3>
+                        <p class="text-gray-500 mb-4">Perkebunan Nusantara XII — Surabaya</p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Built a web-based document archival system using HTML, CSS, JavaScript, PHP, and MySQL. Features included multi-page CRUD, PDF viewing, and data export (PDF, Excel, Print).
+                        </p>
+                    </div>
+
+                    <div class="relative reveal">
+                        <div
+                            class="absolute -left-[57px] w-4 h-4 rounded-full bg-gray-800 border border-accent/30"
+                        ></div>
+                        <span class="text-gray-500 text-sm font-bold mb-2 block"
+                            >JUN 2021 — AUG 2021</span
+                        >
+                        <h3 class="text-2xl font-bold">Embedded System Engineer Intern</h3>
+                        <p class="text-gray-500 mb-4">Balittas — Malang</p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Developed a UV-C line follower robot using Arduino Uno (C), ultrasonic sensors, relay modules, and Bluetooth for laboratory sterilization automation.
+                        </p>
+                    </div>
+
+                    <div class="relative reveal">
+                        <div
+                            class="absolute -left-[57px] w-4 h-4 rounded-full bg-gray-800 border border-accent/30"
+                        ></div>
+                        <span class="text-gray-500 text-sm font-bold mb-2 block"
+                            >NOV 2016 — NOV 2017</span
+                        >
+                        <h3 class="text-2xl font-bold">Technician Intern</h3>
+                        <p class="text-gray-500 mb-4">Fingerspot — Malang</p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Door lock and attendance machine installation, repair, and QC. Hardware/software troubleshooting (on-site & remote). End-user training on device and application usage.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
+        <section id="projects" class="py-32 px-8 max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="text-4xl font-bold mb-4">Highlights & Achievements</h2>
+                    <p class="text-gray-500">
+                        Key projects and recognitions from my career.
+                    </p>
+                </div>
+                <a
+                    href="https://github.com/MukhamadRoni"
+                    target="_blank"
+                    class="text-accent text-sm font-bold hover:underline"
+                    >View GitHub</a
+                >
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card p-10 rounded-3xl reveal">
+                    <div
+                        class="w-12 h-12 bg-white/5 rounded-xl mb-8 flex items-center justify-center"
+                    >
+                        <svg class="text-accent" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        HPP Optimization Engine
+                    </h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Reduced HPP calculation time from 3 days to under 10 minutes. Database tuning for 95,000+ Model IDs with total execution under 2 hours. Silver Medalist — GKM Award.
+                    </p>
+                    <div class="flex gap-3">
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">PHP</span>
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Oracle</span>
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Laravel</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl reveal">
+                    <div
+                        class="w-12 h-12 bg-white/5 rounded-xl mb-8 flex items-center justify-center"
+                    >
+                        <svg class="text-accent" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">EDMS Recruitment Portal</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Electronic Document Management System with multi-layer encryption for database and file security. Fully compliant with Indonesia's Personal Data Protection Law (UU PDP). Silver Medalist — GKM Award.
+                    </p>
+                    <div class="flex gap-3">
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Laravel</span>
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">MySQL</span>
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Encryption</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl reveal">
+                    <div
+                        class="w-12 h-12 bg-white/5 rounded-xl mb-8 flex items-center justify-center"
+                    >
+                        <svg class="text-accent" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Credit Risk Classifier</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Data science project processing 470K+ records. Built a Random Forest model for credit/loan risk classification achieving 98% accuracy. Full workflow from EDA to deployment.
+                    </p>
+                    <div class="flex gap-3">
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Python</span>
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Scikit-Learn</span>
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Power BI</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl reveal">
+                    <div
+                        class="w-12 h-12 bg-white/5 rounded-xl mb-8 flex items-center justify-center"
+                    >
+                        <svg class="text-accent" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Stunting Prediction System</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Thesis project — a device capable of predicting nutritional status and stunting risk in toddlers using Artificial Neural Network (ANN). Graded A.
+                    </p>
+                    <div class="flex gap-3">
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">TensorFlow</span>
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Python</span>
+                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Arduino</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education" class="py-32 px-8 bg-[#030303] relative">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold mb-20 text-center reveal">
+                    Education
+                </h2>
+
+                <div class="relative pl-12 space-y-16">
+                    <div class="timeline-line"></div>
+
+                    <div class="relative reveal">
+                        <div
+                            class="absolute -left-[57px] w-4 h-4 rounded-full bg-accent shadow-[0_0_10px_rgba(0,255,163,0.8)]"
+                        ></div>
+                        <span class="text-accent text-sm font-bold mb-2 block"
+                            >JUL 2018 — NOV 2022</span
+                        >
+                        <h3 class="text-2xl font-bold">Universitas Brawijaya</h3>
+                        <p class="text-gray-500 mb-4">S1 Teknik Komputer — GPA 3.60/4.00</p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Graduated with honors (Sangat Memuaskan). Thesis: Stunting risk prediction device using Artificial Neural Network, graded A.
+                        </p>
+                    </div>
+
+                    <div class="relative reveal">
+                        <div
+                            class="absolute -left-[57px] w-4 h-4 rounded-full bg-gray-800 border border-accent/30"
+                        ></div>
+                        <span class="text-gray-500 text-sm font-bold mb-2 block"
+                            >MAY 2022 — NOV 2022</span
+                        >
+                        <h3 class="text-2xl font-bold">Fullstack Bangalore</h3>
+                        <p class="text-gray-500 mb-4">Bootcamp Data Science</p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Complete data science workflow: statistics, Python, SQL, visualization, NLP, and deployment. Final project: E-commerce churn prediction model.
+                        </p>
+                    </div>
+
+                    <div class="relative reveal">
+                        <div
+                            class="absolute -left-[57px] w-4 h-4 rounded-full bg-gray-800 border border-accent/30"
+                        ></div>
+                        <span class="text-gray-500 text-sm font-bold mb-2 block"
+                            >JUL 2015 — MAY 2018</span
+                        >
+                        <h3 class="text-2xl font-bold">SMKN 4 Malang</h3>
+                        <p class="text-gray-500 mb-4">Teknik Komputer dan Jaringan — 88.00/100.00</p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Only student accepted to Universitas Brawijaya via SNMPTN. Achieved top marks (A) in MikroTik routing and cross-platform network sharing practicals.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer id="contact" class="py-32 px-8 border-t border-white/5">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-5xl md:text-7xl font-bold mb-12 reveal">
+                    Let's build something <br />
+                    <span class="text-accent">extraordinary.</span>
+                </h2>
+                <a
+                    href="mailto:mukhamadroni27@gmail.com"
+                    class="text-2xl md:text-4xl font-medium hover:text-accent transition-colors reveal"
+                    >mukhamadroni27@gmail.com</a
+                >
+
+                <div
+                    class="mt-32 flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-8"
+                >
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center rotate-12"
+                        >
+                            <span
+                                class="text-black font-black text-sm -rotate-12"
+                                >M</span
+                            >
+                        </div>
+                        <span class="text-lg font-bold">.muro</span>
+                    </div>
+                    <div class="flex gap-12 text-gray-500 text-sm">
+                        <a href="https://www.linkedin.com/in/mukhamadroni/" target="_blank" class="hover:text-white transition-colors"
+                            >LinkedIn</a
+                        >
+                        <a href="https://github.com/MukhamadRoni" target="_blank" class="hover:text-white transition-colors"
+                            >GitHub</a
+                        >
+                        <a href="tel:+6283111735013" class="hover:text-white transition-colors"
+                            >+62 831-1173-5013</a
+                        >
+                    </div>
+                    <p class="text-gray-600 text-xs tracking-widest uppercase">
+                        &copy; 2026 .MURO LABS
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Entrance
+            const tl = gsap.timeline({
+                defaults: { ease: "power4.out", duration: 1.5 },
+            });
+            tl.to("#hero-badge", { opacity: 1, y: 0, startAt: { y: 20 } })
+                .to(
+                    "#hero-title",
+                    { opacity: 1, y: 0, startAt: { y: 40 } },
+                    "-=1.2",
+                )
+                .to(
+                    "#hero-subtitle",
+                    { opacity: 1, y: 0, startAt: { y: 30 } },
+                    "-=1.3",
+                )
+                .to(
+                    "#hero-btns",
+                    { opacity: 1, y: 0, startAt: { y: 20 } },
+                    "-=1.4",
+                );
+
+            // Scroll Reveal
+            gsap.utils.toArray(".reveal").forEach((el) => {
+                gsap.to(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none none",
+                    },
+                    opacity: 1,
+                    y: 0,
+                    startAt: { opacity: 0, y: 30 },
+                    duration: 1.2,
+                    ease: "power3.out",
+                });
+            });
+
+            // Interactive Glow
+            document.addEventListener("mousemove", (e) => {
+                const glow = document.querySelector(".hero-glow");
+                const x = (e.clientX / window.innerWidth - 0.5) * 40;
+                const y = (e.clientY / window.innerHeight - 0.5) * 40;
+                gsap.to(glow, { x: x, y: y, duration: 2, ease: "power2.out" });
+            });
+        </script>
+
+        <!-- Three.js 3D Model -->
+        <script type="module">
+            import * as THREE from 'three';
+            import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+            import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+            const canvas = document.getElementById('three-canvas');
+            const renderer = new THREE.WebGLRenderer({
+                canvas,
+                alpha: true,
+                antialias: true,
+            });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.2;
+
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(
+                40,
+                window.innerWidth / window.innerHeight,
+                0.1,
+                1000
+            );
+            camera.position.set(3, 2, 5);
+
+            // Controls
+            const controls = new OrbitControls(camera, canvas);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.enableZoom = false;
+            controls.enablePan = false;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 1.5;
+            canvas.style.pointerEvents = 'auto';
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+
+            const accentLight = new THREE.DirectionalLight(0x00ffa3, 2.5);
+            accentLight.position.set(5, 5, 5);
+            scene.add(accentLight);
+
+            const backLight = new THREE.DirectionalLight(0x6366f1, 1.5);
+            backLight.position.set(-5, 3, -5);
+            scene.add(backLight);
+
+            const rimLight = new THREE.PointLight(0x00ffa3, 1.5, 20);
+            rimLight.position.set(0, 4, -3);
+            scene.add(rimLight);
+
+            const fillLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            fillLight.position.set(0, -2, 3);
+            scene.add(fillLight);
+
+            // Load 3D Model
+            const loader = new GLTFLoader();
+            let model;
+            loader.load(
+                '/textured_mesh.glb',
+                (gltf) => {
+                    model = gltf.scene;
+
+                    // Auto-center and scale
+                    const box = new THREE.Box3().setFromObject(model);
+                    const center = box.getCenter(new THREE.Vector3());
+                    const size = box.getSize(new THREE.Vector3());
+                    const maxDim = Math.max(size.x, size.y, size.z);
+                    const scale = 3 / maxDim;
+                    model.scale.setScalar(scale);
+                    model.position.sub(center.multiplyScalar(scale));
+
+                    // Offset to the right half on desktop
+                    model.position.x += 1.5;
+
+                    scene.add(model);
+                    controls.target.set(model.position.x, 0, 0);
+                    controls.update();
+
+                    // Fade-in animation
+                    gsap.fromTo(canvas, { opacity: 0 }, { opacity: 1, duration: 2, delay: 0.5 });
+                },
+                undefined,
+                (error) => {
+                    console.error('Error loading 3D model:', error);
+                }
+            );
+
+            // Resize handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+        </script>
+    </body>
+</html>
